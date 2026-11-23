@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRÉNO — Des cours de Pilates en dernière minute, jusqu'à -50%</title>
+  <meta name="description" content="CRÉNO est le Too Good To Go des cours de Pilates. Réservez les dernières places libres autour de vous à prix réduit, ou remplissez vos Reformers invendus." />
+
+  <!-- Google Fonts : Scheherazade New (Titres) + Raleway (Texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Feuille de style personnalisée -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-limecreno selection:text-forest">
+
+  <!-- ==================== 1. BARRE DE NAVIGATION FIXE ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 py-3 bg-[#F7F8F5]/80 backdrop-blur-xl border-b border-forest/10">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between">
+      <!-- Logo SVG CRÉNO -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="Logo CRÉNO">
+            <rect width="100" height="100" rx="26" fill="#0E1F12"/>
+            <path d="M68.5 23C63.8 19.6 57.6 18 51 18C33.5 18 21.2 31.8 21.2 50C21.2 68.2 33.5 82 51 82C58 82 64.2 80 68.8 76.2L70.8 62.5H67.4C64.4 71.2 58.8 76.4 50.8 76.4C38.4 76.4 31.4 65.6 31.4 50C31.4 34.4 38.4 23.6 50.8 23.6C58.5 23.6 64 28.4 67 37.5H70.4L68.5 23Z" fill="#C8F928"/>
+            <g class="creno-hand-2h">
+              <path d="M31 50L63 36.5" stroke="#C8F928" stroke-width="2.4" stroke-linecap="round"/>
+              <polygon points="48,42.8 52.8,39.4 54.2,42.2 49.4,44.8" fill="#C8F928"/>
+            </g>
+            <g class="creno-hand-4h">
+              <path d="M31 50L58.5 64" stroke="#C8F928" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="43.5,56.5 48.8,57.6 47.6,61.2 42.5,59.5" fill="#C8F928"/>
+            </g>
+          </svg>
+        </div>
+        <span class="font-body font-extrabold tracking-tight text-xl text-forest">CRÉNO</span>
+      </a>
+
+      <!-- Liens Desktop -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-forest/75">
+        <a href="#comment-ca-marche" class="hover:text-forest transition-colors">Comment ça marche</a>
+        <a href="#espace-client" class="hover:text-forest transition-colors">Côté Élève</a>
+        <a href="#espace-studio" class="hover:text-forest transition-colors">Côté Studio</a>
+      </div>
+
+      <!-- Bouton Accès prioritaire + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a href="#espace-client" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-limecreno font-bold text-sm px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-[1.03] active:scale-95">
+          <span>Accès prioritaire</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden w-10 h-10 rounded-full bg-forest/10 text-forest flex items-center justify-center hover:bg-forest hover:text-limecreno transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-3 rounded-3xl bg-white border border-forest/10 p-4 shadow-xl">
+      <div class="flex flex-col gap-2 text-forest font-semibold text-sm">
+        <a href="#comment-ca-marche" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-2xl hover:bg-cream">Comment ça marche</a>
+        <a href="#espace-client" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-2xl hover:bg-limecreno/50">Côté Élève — Créneaux -50%</a>
+        <a href="#espace-studio" onclick="toggleMobileMenu()" class="px-4 py-3 rounded-2xl hover:bg-forest hover:text-limecreno">Côté Studio — Partenaires</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. SECTION HERO ==================== -->
+  <section id="top" class="relative bg-[#F7F8F5] pt-20 pb-12 lg:pt-24 lg:pb-16 overflow-hidden">
+    <div class="pointer-events-none absolute -top-16 -right-24 w-[440px] h-[440px] rounded-full bg-limecreno/30 blur-[120px]"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-[360px] h-[360px] rounded-full bg-forest/5 blur-[100px]"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+      <!-- Pitch & CTA -->
+      <div class="relative lg:col-span-7 space-y-5 lg:pt-10">
+        <!-- Filigrane logo CRÉNO en arrière-plan -->
+        <img src="assets/logo-creno-watermark.png"
+             alt=""
+             aria-hidden="true"
+             class="pointer-events-none select-none absolute -left-10 sm:-left-14 lg:-left-16 -top-2 lg:top-2 w-44 sm:w-52 lg:w-60 opacity-[0.18] z-0" />
+
+        <div class="relative z-10 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-forest/12 shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-forest opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-forest"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-bold text-forest tracking-wide">
+            Pilates dernière minute • Jusqu'à -50%
+          </span>
+        </div>
+
+        <h1 class="relative z-10 font-title font-bold text-5xl sm:text-6xl lg:text-[4.8rem] text-forest tracking-tight">
+          Des cours de Pilates en <span class="underline decoration-[#C8F928] decoration-[8px] underline-offset-4">dernière minute</span>.
+        </h1>
+
+        <p class="relative z-10 text-base sm:text-lg text-forest/75 max-w-xl leading-relaxed font-medium">
+          CRÉNO est le <strong class="text-forest font-bold">Too Good To Go des cours de Pilates</strong>. Réservez en un clin d'œil les dernières places libres des meilleurs studios Reformer et Mat autour de vous, à prix réduit et sans abonnement.
+        </p>
+
+        <div class="relative z-10 flex flex-wrap items-center gap-4 pt-1">
+          <a href="#espace-client" class="group inline-flex items-center gap-3 bg-[#C8F928] hover:bg-[#B8E81D] text-[#0E1F12] font-bold text-sm sm:text-base px-7 py-4 rounded-full border-2 border-[#0E1F12]/10 shadow-lime-glow transition-all duration-300 hover:scale-[1.03] active:scale-95">
+            <span>Explorer les créneaux</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
+          </a>
+
+          <a href="#espace-studio" class="group inline-flex items-center gap-3 bg-[#0E1F12] hover:bg-[#162D1C] text-[#C8F928] font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.03] active:scale-95">
+            <span>Je suis un studio</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mockup iPhone 16 Interactif -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <!-- Badge Démo interactive au-dessus du téléphone -->
+        <div class="mb-3.5 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0E1F12] text-white border-2 border-[#C8F928] shadow-lime-glow">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8F928] opacity-80"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-[#C8F928]"></span>
+          </span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide text-center">
+            <span class="text-[#C8F928] uppercase tracking-wider mr-1">Démo interactive</span> — cliquez sur un cours ou basculez en Vue Studio
+          </span>
+        </div>
+
+        <div class="animate-float-phone relative w-[308px] sm:w-[328px] h-[590px] sm:h-[605px] rounded-[50px] bg-[#0B0D0C] p-[10px] shadow-phone border-[2px] border-forest/25">
+          <!-- Dynamic Island -->
+          <div class="absolute top-[18px] left-1/2 -translate-x-1/2 w-[94px] h-[26px] bg-black rounded-full z-30 flex items-center justify-end pr-2.5">
+            <div class="w-2.5 h-2.5 rounded-full bg-[#18291C]"></div>
+          </div>
+
+          <!-- Écran iPhone -->
+          <div class="relative w-full h-full bg-[#F7F8F5] text-forest rounded-[44px] overflow-hidden flex flex-col">
+            <!-- Barre de statut -->
+            <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[11px] font-bold text-forest z-20">
+              <span>16:38</span>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C7.46 3 3.34 4.78.29 7.67c-.18.18-.29.43-.29.71s.11.53.29.71l11 11c.39.39 1.02.39 1.41 0l11-11c.18-.18.29-.43.29-.71s-.11-.53-.29-.71C20.66 4.78 16.54 3 12 3z"/></svg>
+                <div class="w-5 h-2.5 border border-forest rounded-[3px] p-[1px] flex items-center">
+                  <div class="w-full h-full bg-forest rounded-[1px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Switch Vue Élève / Vue Studio -->
+            <div class="px-4 pt-1 pb-2 z-20">
+              <div class="grid grid-cols-2 p-1 rounded-full bg-forest/10 text-[11px] font-bold">
+                <button id="phoneTabEleve" onclick="switchPhoneScreen('home')" class="py-1.5 rounded-full bg-forest text-limecreno transition-all shadow-sm">
+                  Vue Élève
+                </button>
+                <button id="phoneTabStudio" onclick="switchPhoneScreen('studio')" class="py-1.5 rounded-full text-forest/75 hover:text-forest transition-all">
+                  Vue Studio
+                </button>
+              </div>
+            </div>
+
+            <!-- Écran 1 : Vue Élève -->
+            <div id="phone-screen-home" class="phone-scroll flex-1 overflow-y-auto px-4 pb-5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-body font-extrabold text-lg tracking-tight text-forest">CRÉNO</span>
+                <div class="w-7 h-7 rounded-full border border-forest/30 bg-white flex items-center justify-center">
+                  <svg class="w-4 h-4 text-forest" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
+                </div>
+              </div>
+
+              <h2 class="font-title text-[32px] font-bold text-forest leading-none">Cours disponibles</h2>
+              <p class="text-[10.5px] text-forest/70 mb-2.5">Réserve une place dans un studio près de chez toi.</p>
+
+              <div class="flex items-center gap-2 rounded-full bg-white border border-forest/25 px-3.5 py-2 mb-3.5 text-[11px] text-forest/50">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+                <span>Recherche</span>
+              </div>
+
+              <!-- Carte Cours 1 -->
+              <div onclick="openPhoneDetail(0)" class="cursor-pointer group rounded-[22px] overflow-hidden shadow-md mb-3.5 transition-transform duration-200 hover:scale-[1.015] active:scale-[0.99]">
+                <div class="relative h-28 studio-img-fallback overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80"
+                       onerror="this.style.display='none'"
+                       alt="Studio Pilazen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <span class="absolute top-2 left-2 bg-white/95 text-forest text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Mieux noté 🏆</span>
+                  <span class="absolute top-2 right-2 bg-white/95 text-forest text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">4,85/5 ⭐</span>
+                </div>
+                <div class="bg-[#C8F928] p-3.5 text-forest">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="inline-block bg-white/90 text-forest text-[9px] font-bold px-2 py-0.5 rounded-full mb-1">Commence dans 22 min</span>
+                      <h3 class="font-body font-bold text-sm leading-tight">Pilates Renforcer</h3>
+                      <p class="text-[11px] text-forest/80">Studio Pilazen · 1,1 km</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="block text-[11px] line-through text-forest/60 font-semibold">30 €</span>
+                      <span class="block text-xl font-extrabold leading-none">15 €</span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 w-full bg-[#0E1F12] text-white text-center text-[11px] font-bold py-2.5 rounded-xl">
+                    Réserver ma place · 1 restant
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carte Cours 2 -->
+              <div onclick="openPhoneDetail(1)" class="cursor-pointer group rounded-[22px] overflow-hidden shadow-md transition-transform duration-200 hover:scale-[1.015] active:scale-[0.99]">
+                <div class="relative h-24 studio-img-fallback overflow-hidden">
+                  <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=600&q=80"
+                       onerror="this.style.display='none'"
+                       alt="Atelier Élan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <span class="absolute top-2 left-2 bg-white/95 text-forest text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">Mieux noté 🏆</span>
+                  <span class="absolute top-2 right-2 bg-white/95 text-forest text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">4,92/5 ⭐</span>
+                </div>
+                <div class="bg-[#C8F928] p-3.5 text-forest">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="inline-block bg-white/90 text-forest text-[9px] font-bold px-2 py-0.5 rounded-full mb-1">Commence dans 38 min</span>
+                      <h3 class="font-body font-bold text-sm leading-tight">Reformer Flow Doux</h3>
+                      <p class="text-[11px] text-forest/80">Atelier Élan · 850 m</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="block text-[11px] line-through text-forest/60 font-semibold">34 €</span>
+                      <span class="block text-xl font-extrabold leading-none">16 €</span>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 w-full bg-[#0E1F12] text-white text-center text-[11px] font-bold py-2.5 rounded-xl">
+                    Réserver ma place · 2 restants
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Écran 2 : Détail Cours -->
+            <div id="phone-screen-detail" class="hidden phone-scroll flex-1 overflow-y-auto bg-white flex-col">
+              <div class="relative h-36 studio-img-fallback shrink-0">
+                <img id="phone-detail-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80"
+                     onerror="this.style.display='none'"
+                     alt="Détail Studio" class="w-full h-full object-cover" />
+                <button onclick="switchPhoneScreen('home')" class="absolute top-3 left-3 bg-white/95 text-forest text-[11px] font-bold px-3 py-1 rounded-full shadow-sm hover:bg-limecreno transition-colors">
+                  ← Retour
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-forest/55">PILATES</span>
+                  <h3 id="phone-detail-title" class="font-title text-3xl font-bold text-forest leading-none mt-0.5">Pilates Renforcer</h3>
+                  <div class="flex items-baseline gap-2 mt-1 mb-3">
+                    <span id="phone-detail-price" class="text-2xl font-extrabold text-forest">15 €</span>
+                    <span id="phone-detail-old" class="text-sm line-through text-forest/45 font-semibold">30 €</span>
+                    <span class="ml-auto text-[10px] font-bold bg-[#C8F928] text-forest px-2.5 py-0.5 rounded-full">-50%</span>
+                  </div>
+                  <div class="rounded-2xl border border-forest/15 p-3 mb-3 bg-cream">
+                    <p id="phone-detail-studio" class="font-bold text-xs text-forest">Studio Pilazen</p>
+                    <p id="phone-detail-address" class="text-[11px] text-forest/70 leading-snug mt-0.5">112 av. Paul Vaillant Couturier, 91700 Ste-Geneviève</p>
+                  </div>
+                  <div class="space-y-2 text-[11px]">
+                    <div class="flex items-center justify-between py-1 border-b border-forest/10">
+                      <span class="text-forest/65">📅 Date</span>
+                      <strong id="phone-detail-date" class="text-forest">Aujourd'hui à 17h00</strong>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-forest/10">
+                      <span class="text-forest/65">⏱️ Durée</span>
+                      <strong class="text-forest">60 minutes</strong>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                      <span class="text-forest/65">👤 Places</span>
+                      <strong id="phone-detail-spots" class="text-forest">1 place disponible</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-3">
+                  <button onclick="triggerPhoneBooking()" class="w-full bg-[#C8F928] hover:bg-[#B8E81D] text-[#0E1F12] font-extrabold text-sm py-3.5 rounded-full shadow-md transition-transform active:scale-95">
+                    Payer <span id="phone-detail-btn-price">15,00 €</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Écran 3 : Confirmation -->
+            <div id="phone-screen-confirm" class="hidden relative flex-1 bg-[#0E1F12] text-white p-6 flex-col items-center justify-center text-center overflow-hidden">
+              <div id="phoneConfettiLayer" class="pointer-events-none absolute inset-0"></div>
+              <div class="w-16 h-16 rounded-full bg-[#C8F928] text-[#0E1F12] flex items-center justify-center mb-4 shadow-lime-glow">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-limecreno">Réservation confirmée</span>
+              <h3 class="font-title text-4xl font-bold mt-1 mb-2 leading-none">C'est réservé !</h3>
+              <p id="phone-confirm-text" class="text-xs text-white/80 leading-relaxed mb-5">
+                Pilates Renforcer · Studio Pilazen<br/>Présentez votre pass 5 min avant le cours.
+              </p>
+              <div class="w-full bg-white/10 border border-white/15 rounded-2xl p-3.5 text-xs mb-6 space-y-1.5">
+                <div class="flex justify-between"><span class="text-white/70">Pass CRÉNO</span><span class="text-limecreno font-bold">#CR-4829</span></div>
+                <div class="flex justify-between"><span class="text-white/70">Économie</span><span class="text-limecreno font-bold">15,00 €</span></div>
+              </div>
+              <button onclick="switchPhoneScreen('home')" class="w-full bg-[#C8F928] text-[#0E1F12] font-bold text-xs py-3 rounded-full hover:bg-[#B8E81D] transition-colors">
+                Retour aux cours disponibles
+              </button>
+            </div>
+
+            <!-- Écran 4 : Vue Studio -->
+            <div id="phone-screen-studio" class="hidden phone-scroll flex-1 overflow-y-auto px-4 pb-5 bg-[#F7F8F5]">
+              <h2 class="font-title text-[32px] font-bold text-forest leading-none mt-1">Espace studio</h2>
+              <p class="text-[10.5px] text-forest/70 mb-3">Gérez vos studios et vos créneaux de dernière minute.</p>
+
+              <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-forest/10 grid grid-cols-2 gap-3 mb-4 text-center">
+                <div class="flex flex-col items-center">
+                  <div class="w-11 h-11 rounded-full bg-[#C8F928]/70 flex items-center justify-center mb-1.5">
+                    <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15"/></svg>
+                  </div>
+                  <span class="font-extrabold text-xs text-forest">2 Studios</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <div class="w-11 h-11 rounded-full bg-[#C8F928]/70 flex items-center justify-center mb-1.5">
+                    <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                  </div>
+                  <span class="font-extrabold text-xs text-forest">1 Cours actif</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-title text-2xl font-bold text-forest">Mes studios</h3>
+                <span class="bg-[#C8F928] text-forest text-[10px] font-bold px-2.5 py-1 rounded-full">+ Studio</span>
+              </div>
+              <div class="space-y-2 mb-4">
+                <div class="bg-white rounded-2xl p-2.5 shadow-sm flex items-center gap-3 border border-forest/8">
+                  <div class="w-11 h-11 rounded-xl studio-img-fallback overflow-hidden shrink-0">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=200&q=70" onerror="this.style.display='none'" class="w-full h-full object-cover" alt="Pilate in Paris" />
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-bold text-xs text-forest">Pilate in Paris</p>
+                    <p class="text-[10px] text-forest/65">Paris · <span class="text-lime-700 font-bold">1 cours</span></p>
+                  </div>
+                  <span class="text-forest/40 text-sm font-bold pr-1">›</span>
+                </div>
+                <div class="bg-white rounded-2xl p-2.5 shadow-sm flex items-center gap-3 border border-forest/8">
+                  <div class="w-11 h-11 rounded-xl studio-img-fallback overflow-hidden shrink-0">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=200&q=70" onerror="this.style.display='none'" class="w-full h-full object-cover" alt="Pilate Army" />
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-bold text-xs text-forest">Pilate Army</p>
+                    <p class="text-[10px] text-forest/65">Créteil · <span class="text-lime-700 font-bold">6 cours</span></p>
+                  </div>
+                  <span class="text-forest/40 text-sm font-bold pr-1">›</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-title text-2xl font-bold text-forest">Mes cours</h3>
+                <span class="bg-[#C8F928] text-forest text-[10px] font-bold px-2.5 py-1 rounded-full">+ Cours</span>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-forest/10">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="font-bold text-xs text-forest">Pilates Renforcer</p>
+                    <p class="text-[10px] text-forest/65">Studio Pilazen · Aujourd'hui 17h00</p>
+                  </div>
+                  <span class="bg-emerald-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full">Publié</span>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px]">
+                  <span class="bg-cream px-2.5 py-1 rounded-lg font-bold text-forest">15,00 €</span>
+                  <span class="text-forest/60 font-semibold">1 place restante</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BANDEAU STATISTIQUES CENTRÉ ==================== -->
+  <section id="stats-section" class="bg-white py-16 sm:py-24 border-y border-forest/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-forest/50 mb-10">
+        L'essentiel de CRÉNO
+      </span>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Stat 1 -->
+        <div class="group rounded-3xl bg-[#0E1F12] border border-white/10 hover:border-[#C8F928]/60 p-8 sm:p-9 shadow-card transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-center">
+          <div class="font-title font-bold text-6xl sm:text-7xl lg:text-8xl text-[#C8F928] leading-none">
+            -50%
+          </div>
+          <p class="mt-3 text-sm sm:text-base font-semibold text-white/90">
+            d'économie moyenne par cours
+          </p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="group rounded-3xl bg-[#0E1F12] border border-white/10 hover:border-[#C8F928]/60 p-8 sm:p-9 shadow-card transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-center">
+          <div class="font-title font-bold text-6xl sm:text-7xl lg:text-8xl text-[#C8F928] leading-none">
+            0 €
+          </div>
+          <p class="mt-3 text-sm sm:text-base font-semibold text-white/90">
+            d'abonnement, 100% sans engagement
+          </p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="group rounded-3xl bg-[#0E1F12] border border-white/10 hover:border-[#C8F928]/60 p-8 sm:p-9 shadow-card transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-center">
+          <div class="font-title font-bold text-6xl sm:text-7xl lg:text-8xl text-[#C8F928] leading-none">
+            30 sec
+          </div>
+          <p class="mt-3 text-sm sm:text-base font-semibold text-white/90">
+            pour réserver votre séance
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION COMMENT ÇA MARCHE ==================== -->
+  <section id="comment-ca-marche" class="bg-[#F7F8F5] text-forest py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-forest/10 text-forest text-xs font-extrabold uppercase tracking-[0.18em] mb-3">
+          Simple &amp; instantané
+        </span>
+        <h2 class="font-title font-bold text-5xl sm:text-6xl text-forest">
+          Comment ça marche en 3 étapes
+        </h2>
+        <p class="mt-3 text-base sm:text-lg font-medium text-forest/75">
+          Trouvez, réservez et profitez d'un cours de Pilates autour de vous en moins d'une minute.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Étape 01 -->
+        <div class="group bg-white rounded-[30px] p-7 sm:p-8 border border-forest/10 shadow-card hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal reveal-delay-1">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#0E1F12] text-[#C8F928] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <span class="font-title font-bold text-6xl text-forest/15 group-hover:text-forest/30 transition-colors leading-none select-none">01</span>
+          </div>
+          <h3 class="font-title font-bold text-3xl sm:text-[34px] text-forest mb-2.5 leading-tight">
+            Repérez un créneau libre
+          </h3>
+          <p class="text-sm sm:text-base text-forest/75 font-medium leading-relaxed">
+            Ouvrez CRÉNO et visualisez instantanément les dernières places disponibles dans les studios de Pilates autour de vous jusqu'à -50%.
+          </p>
+        </div>
+
+        <!-- Étape 02 -->
+        <div class="group bg-white rounded-[30px] p-7 sm:p-8 border border-forest/10 shadow-card hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal reveal-delay-2">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#0E1F12] text-[#C8F928] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <span class="font-title font-bold text-6xl text-forest/15 group-hover:text-forest/30 transition-colors leading-none select-none">02</span>
+          </div>
+          <h3 class="font-title font-bold text-3xl sm:text-[34px] text-forest mb-2.5 leading-tight">
+            Réservez en 30 secondes
+          </h3>
+          <p class="text-sm sm:text-base text-forest/75 font-medium leading-relaxed">
+            Payez en un clic sans aucun abonnement ni engagement : votre place et votre pass sont immédiatement confirmés.
+          </p>
+        </div>
+
+        <!-- Étape 03 -->
+        <div class="group bg-white rounded-[30px] p-7 sm:p-8 border border-forest/10 shadow-card hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal reveal-delay-3">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-[#0E1F12] text-[#C8F928] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+              </svg>
+            </div>
+            <span class="font-title font-bold text-6xl text-forest/15 group-hover:text-forest/30 transition-colors leading-none select-none">03</span>
+          </div>
+          <h3 class="font-title font-bold text-3xl sm:text-[34px] text-forest mb-2.5 leading-tight">
+            Profitez de votre séance
+          </h3>
+          <p class="text-sm sm:text-base text-forest/75 font-medium leading-relaxed">
+            Présentez-vous au studio 5 minutes avant le cours, installez-vous sur votre Reformer ou tapis et détendez-vous.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SECTION CÔTÉ CLIENT (#espace-client) ==================== -->
+  <section id="espace-client" class="bg-[#C8F928] text-forest py-20 sm:py-28 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+      <!-- En-tête Univers Client -->
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0E1F12] text-[#C8F928] text-xs font-extrabold uppercase tracking-[0.16em] mb-4 shadow-sm">
+          CÔTÉ CLIENT • ÉLÈVES
+        </span>
+        <h2 class="font-title font-bold text-5xl sm:text-6xl lg:text-7xl text-forest">
+          En direct autour de vous
+        </h2>
+        <p class="mt-3 text-base sm:text-lg font-medium text-forest/80">
+          Les dernières places libres des meilleurs studios de Pilates, prêtes à être réservées juste avant le début du cours.
+        </p>
+      </div>
+
+      <!-- Capture d'e-mail immédiate côté client -->
+      <div class="reveal max-w-4xl mx-auto mb-14 rounded-[30px] bg-white border-2 border-[#0E1F12] p-6 sm:p-8 shadow-card">
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-6">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-[#C8F928] text-forest px-3 py-1 rounded-full mb-2">
+              Accès prioritaire élèves
+            </span>
+            <h3 class="font-title font-bold text-3xl sm:text-4xl text-forest leading-none">
+              Recevez les alertes créneaux dernière minute et l'accès prioritaire à l'app
+            </h3>
+          </div>
+          <div class="md:col-span-6">
+            <form id="clientEmailForm" onsubmit="handleClientSignup(event)" class="flex flex-col sm:flex-row gap-3">
+              <input id="clientEmailInput" type="email" required placeholder="Votre adresse e-mail"
+                     class="flex-1 min-w-0 box-border rounded-full bg-[#F7F8F5] border-2 border-forest/15 px-5 py-3.5 text-sm font-medium text-forest placeholder:text-forest/45 focus:outline-none focus:border-forest" />
+              <button type="submit"
+                      class="shrink-0 bg-[#0E1F12] hover:bg-[#162D1C] text-[#C8F928] font-bold text-sm px-6 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.02] active:scale-95">
+                M'inscrire gratuitement
+              </button>
+            </form>
+            <div id="clientEmailSuccess" class="hidden mt-3 rounded-2xl bg-[#0E1F12] text-[#C8F928] px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <span>✓</span>
+              <span>Inscription confirmée ! Vous recevrez votre accès prioritaire dès l'ouverture.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres par discipline -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 reveal" id="disciplineFilters">
+        <button onclick="filterClasses('all', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0E1F12] text-white shadow-sm transition-all">Tous</button>
+        <button onclick="filterClasses('reformer', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-forest hover:bg-[#0E1F12] hover:text-white transition-all">Reformer</button>
+        <button onclick="filterClasses('renforcement', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-forest hover:bg-[#0E1F12] hover:text-white transition-all">Renforcement</button>
+        <button onclick="filterClasses('flow', this)" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-forest hover:bg-[#0E1F12] hover:text-white transition-all">Flow &amp; Mobilité</button>
+      </div>
+
+      <!-- Grille des créneaux en direct (injectée via js/app.js) -->
+      <div id="liveClassesGrid" class="grid md:grid-cols-3 gap-6 lg:gap-7"></div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECTION CÔTÉ STUDIO (#espace-studio) ==================== -->
+  <section id="espace-studio" class="bg-[#0E1F12] text-white py-24 sm:py-32 relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-[#C8F928]/8 blur-[150px]"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10 reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C8F928] text-[#0E1F12] text-xs font-extrabold uppercase tracking-[0.16em] shadow-sm">
+          CÔTÉ STUDIO • PARTENAIRES
+        </span>
+      </div>
+
+      <!-- Grille 2 colonnes : Simulateur à gauche + Présentation à droite -->
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Simulateur Studio (avant le texte) -->
+        <div class="lg:col-span-6 reveal">
+          <div class="rounded-[32px] bg-white/5 border border-[#C8F928]/35 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#C8F928]">Simulateur Studio</span>
+              <span class="text-xs font-semibold bg-white/10 text-white/85 px-3 py-1 rounded-full">0 € d'abonnement fixe</span>
+            </div>
+
+            <h3 class="font-title font-bold text-4xl sm:text-5xl text-white mb-6">
+              Estimez vos revenus récupérés
+            </h3>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center text-sm mb-2">
+                <label for="sliderSpotsPerClass" class="text-white/85 font-medium">Places vides par cours</label>
+                <span class="font-extrabold text-[#C8F928] text-base"><span id="valSpotsPerClass">3</span> places</span>
+              </div>
+              <input id="sliderSpotsPerClass" type="range" min="1" max="10" value="3" class="creno-slider w-full" oninput="updateStudioCalculator()" />
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between items-center text-sm mb-2">
+                <label for="sliderClassesPerWeek" class="text-white/85 font-medium">Nombre de cours par semaine</label>
+                <span class="font-extrabold text-[#C8F928] text-base"><span id="valClassesPerWeek">7</span> cours / sem.</span>
+              </div>
+              <input id="sliderClassesPerWeek" type="range" min="1" max="40" value="7" class="creno-slider w-full" oninput="updateStudioCalculator()" />
+            </div>
+
+            <div class="mb-8">
+              <div class="flex justify-between items-center text-sm mb-2">
+                <label for="sliderLastMinutePrice" class="text-white/85 font-medium">Tarif dernière minute</label>
+                <span class="font-extrabold text-[#C8F928] text-base"><span id="valLastMinutePrice">15</span> € / place</span>
+              </div>
+              <input id="sliderLastMinutePrice" type="range" min="10" max="35" step="1" value="15" class="creno-slider w-full" oninput="updateStudioCalculator()" />
+            </div>
+
+            <div class="rounded-3xl bg-[#08120B]/90 border border-[#C8F928]/30 p-6 sm:p-7 text-center">
+              <div id="outMonthly" class="font-title font-bold text-5xl sm:text-6xl text-[#C8F928] leading-none">
+                + 1 260 € <span class="text-3xl sm:text-4xl text-white/90">/ mois</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/65">
+                de revenus mensuels récupérés
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Présentation Studio + 3 Arguments -->
+        <div class="lg:col-span-6 space-y-7 reveal reveal-delay-1">
+          <h2 class="font-title font-bold text-5xl sm:text-6xl text-white leading-[1.05]">
+            Pour les studios de Pilates
+          </h2>
+
+          <p class="text-base sm:text-lg text-white/75 leading-relaxed font-medium">
+            Une annulation tardive ou un créneau creux en journée ? Ne laissez plus vos Reformers ou tapis vides : remplissez vos dernières places libres et générez du chiffre d'affaires additionnel sans effort.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-[#C8F928]/15 text-[#C8F928] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-title font-bold text-2xl text-white">Zéro place perdue</h4>
+                <p class="text-sm text-white/70">Monétisez chaque place qui resterait vide juste avant le début du cours, sans aucun coût fixe.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-[#C8F928]/15 text-[#C8F928] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-title font-bold text-2xl text-white">Nouvelle clientèle locale</h4>
+                <p class="text-sm text-white/70">Faites découvrir votre studio à des pratiquants de votre quartier qui reviendront sur vos offres régulières.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-[#C8F928]/15 text-[#C8F928] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-title font-bold text-2xl text-white">Publication en 2 clics</h4>
+                <p class="text-sm text-white/70">Depuis votre Espace Studio mobile, vous choisissez le nombre de places, le tarif et vous publiez en quelques secondes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloc Partenaire pleine largeur EN DESSOUS des deux colonnes -->
+      <div class="mt-12 lg:mt-16 reveal reveal-delay-2 rounded-[32px] bg-white/8 border border-white/15 p-7 sm:p-10 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-5">
+            <h3 class="font-title font-bold text-4xl sm:text-5xl text-[#C8F928] leading-none mb-2">
+              Rejoignez CRÉNO dès le lancement
+            </h3>
+            <p class="text-sm sm:text-base text-white/75 leading-relaxed">
+              Inscrivez votre studio pour bénéficier d'un accompagnement prioritaire et zéro frais de mise en service.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <form id="studioEmailForm" onsubmit="handleStudioSignup(event)" class="space-y-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input id="studioNameInput" type="text" required placeholder="Nom du studio *"
+                       class="w-full min-w-0 box-border rounded-full bg-white/10 border border-white/20 px-5 py-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#C8F928]" />
+                <input id="studioEmailInput" type="email" required placeholder="Adresse e-mail *"
+                       class="w-full min-w-0 box-border rounded-full bg-white/10 border border-white/20 px-5 py-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#C8F928]" />
+              </div>
+              <button type="submit"
+                      class="w-full bg-[#C8F928] hover:bg-[#B8E81D] text-[#0E1F12] font-extrabold text-sm px-7 py-3.5 rounded-full transition-all duration-200 hover:scale-[1.01] active:scale-95 shadow-lime-glow">
+                Devenir studio partenaire
+              </button>
+            </form>
+            <div id="studioEmailSuccess" class="hidden mt-4 rounded-2xl bg-[#C8F928]/15 border border-[#C8F928]/40 text-[#C8F928] px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <span>✓</span>
+              <span id="studioSuccessText">Merci ! Votre demande partenaire est enregistrée, notre équipe vous recontacte très vite.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-[#08120B] text-white/70 py-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <a href="#top" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="Logo CRÉNO">
+              <rect width="100" height="100" rx="26" fill="#0E1F12" stroke="rgba(200,249,40,0.35)" stroke-width="2"/>
+              <path d="M68.5 23C63.8 19.6 57.6 18 51 18C33.5 18 21.2 31.8 21.2 50C21.2 68.2 33.5 82 51 82C58 82 64.2 80 68.8 76.2L70.8 62.5H67.4C64.4 71.2 58.8 76.4 50.8 76.4C38.4 76.4 31.4 65.6 31.4 50C31.4 34.4 38.4 23.6 50.8 23.6C58.5 23.6 64 28.4 67 37.5H70.4L68.5 23Z" fill="#C8F928"/>
+              <path d="M31 50L63 36.5" stroke="#C8F928" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M31 50L58.5 64" stroke="#C8F928" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-body font-extrabold text-lg text-white tracking-tight block leading-none">CRÉNO</span>
+            <span class="text-xs text-white/50">Le Too Good To Go des cours de Pilates</span>
+          </div>
+        </a>
+
+        <div class="flex flex-wrap gap-6 text-sm font-medium">
+          <a href="#comment-ca-marche" class="hover:text-[#C8F928] transition-colors">Comment ça marche</a>
+          <a href="#espace-client" class="hover:text-[#C8F928] transition-colors">Côté Élève</a>
+          <a href="#espace-studio" class="hover:text-[#C8F928] transition-colors">Côté Studio</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+        <p>© 2026 CRÉNO. Tous droits réservés.</p>
+        <div class="flex gap-5">
+          <span>Mentions légales</span>
+          <span>Confidentialité</span>
+          <span>Contact</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE RÉSERVATION RAPIDE ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0E1F12]/75 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-md rounded-[32px] bg-white text-forest p-7 sm:p-8 shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Fermer" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#F7F8F5] hover:bg-[#0E1F12] hover:text-white flex items-center justify-center transition-colors font-bold">
+        ✕
+      </button>
+      <div id="bookingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-[#0E1F12] text-white border border-[#C8F928]/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#C8F928] shrink-0"></span>
+    <span id="toastMsg" class="text-sm font-semibold"></span>
+  </div>
+
+  <!-- Scripts séparés -->
+  <script src="js/data.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

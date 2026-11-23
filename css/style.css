@@ -1,0 +1,137 @@
+/* =========================================================
+   CRÉNO — Styles globaux, animations & composants personnalisés
+   ========================================================= */
+
+body {
+  font-family: 'Raleway', system-ui, sans-serif;
+  background-color: #F7F8F5;
+  color: #0E1F12;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-title {
+  font-family: 'Scheherazade New', Georgia, serif;
+  line-height: 1.06;
+}
+
+/* --- Animation des aiguilles du logo CRÉNO (2h et 4h) --- */
+@keyframes handTwo {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes handFour {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+.creno-hand-2h {
+  transform-origin: 31px 50px;
+  animation: handTwo 6s ease-in-out infinite;
+}
+
+.creno-hand-4h {
+  transform-origin: 31px 50px;
+  animation: handFour 8.5s ease-in-out infinite;
+}
+
+/* --- Flottement doux du mockup iPhone 16 --- */
+@keyframes floatPhone {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+.animate-float-phone {
+  animation: floatPhone 6s ease-in-out infinite;
+}
+
+/* --- Révélation douce au scroll (activée via JS) --- */
+.js-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* --- Fallback dégradé pour les photos de studios --- */
+.studio-img-fallback {
+  background: linear-gradient(135deg, #0E1F12 0%, #1F3F26 55%, #345E2A 100%);
+}
+
+/* --- Sliders personnalisés du simulateur Studio --- */
+input[type="range"].creno-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+input[type="range"].creno-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #C8F928;
+  border: 3px solid #0E1F12;
+  box-shadow: 0 0 18px rgba(200, 249, 40, 0.7);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].creno-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].creno-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #C8F928;
+  border: 3px solid #0E1F12;
+  box-shadow: 0 0 18px rgba(200, 249, 40, 0.7);
+  cursor: pointer;
+}
+
+/* --- Scrollbar masquée dans l'écran iPhone --- */
+.phone-scroll::-webkit-scrollbar { display: none; }
+.phone-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- Confettis animés (page & mockup iPhone) --- */
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(250px) rotate(420deg) scale(0.8); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.phone-confetti {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFall 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
