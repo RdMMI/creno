@@ -1,0 +1,10 @@
+{
+  "name": "creno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site vitrine statique CRÉNO",
+  "scripts": {
+    "build": "node scripts/generate-analytics-config.mjs",
+    "analytics:config": "node scripts/generate-analytics-config.mjs"
+  }
+}

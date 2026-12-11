@@ -8,6 +8,17 @@ let currentPhoneCourse = PHONE_CLASSES[0];
 let activeFilter = 'all';
 let toastTimeout = null;
 
+// ---------- 0. ANALYTICS (POSTHOG) ----------
+// Envoie un événement PostHog si le module analytics est chargé.
+function trackEvent(name, properties) {
+  if (typeof window.crenoTrack === 'function') {
+    window.crenoTrack(name, properties);
+  }
+}
+
+// Mémorise le minuteur utilisé pour ne pas spammer les événements du simulateur.
+let simulatorTrackTimeout = null;
+
 // ---------- 1. MOCKUP IPHONE INTERACTIF ----------
 function switchPhoneScreen(screen) {
   ['home', 'detail', 'confirm', 'studio'].forEach(id => {
@@ -53,6 +64,12 @@ function openPhoneDetail(idx) {
   document.getElementById('phone-detail-btn-price').textContent = currentPhoneCourse.btnPrice;
 
   switchPhoneScreen('detail');
+
+  // Enregistre l'ouverture d'une fiche cours de la démo.
+  trackEvent('demo_course_opened', {
+    course_title: currentPhoneCourse.title,
+    studio: currentPhoneCourse.studio
+  });
 }
 
 function triggerPhoneBooking() {
@@ -60,6 +77,13 @@ function triggerPhoneBooking() {
     `${currentPhoneCourse.title} · ${currentPhoneCourse.studio}<br/>Présentez votre pass 5 min avant le cours.`;
   switchPhoneScreen('confirm');
   spawnPhoneConfetti();
+
+  // Enregistre la réservation simulée dans le mockup iPhone.
+  trackEvent('demo_booking_completed', {
+    course_title: currentPhoneCourse.title,
+    studio: currentPhoneCourse.studio,
+    price: currentPhoneCourse.price
+  });
 }
 
 function spawnPhoneConfetti() {
@@ -140,6 +164,9 @@ function filterClasses(category, btn) {
     btn.className = 'filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0E1F12] text-white shadow-sm transition-all';
   }
   renderLiveClasses();
+
+  // Enregistre le filtre choisi dans le catalogue.
+  trackEvent('catalog_filtered', { category: category });
 }
 
 function startLiveCountdowns() {
@@ -171,6 +198,17 @@ function updateStudioCalculator() {
 
   document.getElementById('outMonthly').innerHTML =
     `+ ${monthly.toLocaleString('fr-FR')} € <span class="text-3xl sm:text-4xl text-white/90">/ mois</span>`;
+
+  // Enregistre l'utilisation du simulateur après une courte pause.
+  clearTimeout(simulatorTrackTimeout);
+  simulatorTrackTimeout = setTimeout(() => {
+    trackEvent('studio_simulator_updated', {
+      spots_per_class: spots,
+      classes_per_week: classesPerWeek,
+      last_minute_price: price,
+      monthly_revenue: monthly
+    });
+  }, 1200);
 }
 
 // ---------- 4. FORMULAIRES D'INSCRIPTION (GOOGLE SHEETS) & CONFETTIS ----------
@@ -220,6 +258,9 @@ async function handleClientSignup(e) {
     document.getElementById('clientEmailSuccess').classList.remove('hidden');
     launchPageConfetti();
     showToast('Inscription élève confirmée ! Vous recevrez les alertes créneaux en avant-première.');
+
+    // Enregistre l'inscription élève sans transmettre l'adresse e-mail.
+    trackEvent('student_signup_completed', { source: 'Accès prioritaire élèves' });
   } catch (err) {
     console.error(err);
     showToast('Impossible de contacter le serveur. Vérifiez votre connexion.');
@@ -261,6 +302,9 @@ async function handleStudioSignup(e) {
     document.getElementById('studioEmailSuccess').classList.remove('hidden');
     launchPageConfetti();
     showToast('Demande studio enregistrée ! Nous vous recontactons très vite.');
+
+    // Enregistre la demande partenaire sans transmettre l'adresse e-mail.
+    trackEvent('studio_signup_completed', { source: 'Partenaire studio' });
   } catch (err) {
     console.error(err);
     showToast('Impossible de contacter le serveur. Vérifiez votre connexion.');
@@ -278,6 +322,15 @@ function openBookingModal(classId) {
   if (!c) return;
 
   const discount = Math.round((1 - c.price / c.oldPrice) * 100);
+
+  // Enregistre l'ouverture de la modale de réservation.
+  trackEvent('booking_modal_opened', {
+    course_title: c.title,
+    studio: c.studio,
+    price: c.price,
+    discount_percent: discount
+  });
+
   const body = document.getElementById('bookingModalBody');
   body.innerHTML = `
     <span class="inline-block px-3 py-1 rounded-full bg-[#C8F928] text-[#0E1F12] text-[11px] font-extrabold uppercase tracking-wider mb-3">
@@ -336,6 +389,13 @@ async function confirmQuickBooking(e, courseTitle, studioName, price) {
     closeBookingModal();
     launchPageConfetti();
     showToast(`Place réservée chez ${studioName} ! Votre pass CRÉNO vous attend.`);
+
+    // Enregistre la réservation confirmée sans transmettre l'adresse e-mail.
+    trackEvent('booking_completed', {
+      course_title: courseTitle,
+      studio: studioName,
+      price: price
+    });
   } catch (err) {
     console.error(err);
     showToast('Impossible de contacter le serveur. Vérifiez votre connexion.');

@@ -1,0 +1,11 @@
+AGENTS.md
+
+# Secrets locaux (jamais commités)
+.env
+.env.local
+
+# Fichier généré à partir des variables d'environnement
+js/analytics-config.js
+
+# Dépendances
+node_modules/
