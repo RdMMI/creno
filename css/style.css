@@ -135,3 +135,68 @@ input[type="range"].creno-slider::-moz-range-thumb {
   pointer-events: none;
   animation: confettiFall 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
+
+/* --- Bandeau de consentement à la mesure d'audience (PostHog) --- */
+.creno-consent {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  padding: 12px;
+  background: rgba(14, 31, 18, 0.97);
+  border-top: 1px solid rgba(200, 249, 40, 0.4);
+  color: #F7F8F5;
+  backdrop-filter: blur(12px);
+}
+
+/* Aligne le texte et les boutons du bandeau. */
+.creno-consent-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Décrit l'usage de la mesure d'audience. */
+.creno-consent-text {
+  flex: 1 1 420px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Regroupe les boutons d'acceptation et de refus. */
+.creno-consent-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Style commun des boutons du bandeau. */
+.creno-consent-actions button {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: #F7F8F5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* Met en avant le bouton d'acceptation. */
+.creno-consent-actions .creno-consent-accept {
+  border-color: #C8F928;
+  background: #C8F928;
+  color: #0E1F12;
+}
+
+/* Ajoute un retour visuel au survol des boutons. */
+.creno-consent-actions button:hover {
+  opacity: 0.9;
+}

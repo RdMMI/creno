@@ -15,6 +15,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/tailwind-config.js"></script>
 
+  <!-- Analytics : configuration puis intégration PostHog -->
+  <script src="js/analytics-config.js"></script>
+  <script src="js/analytics.js"></script>
+
   <!-- Feuille de style personnalisée -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -44,14 +48,14 @@
 
       <!-- Liens Desktop -->
       <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-forest/75">
-        <a href="#comment-ca-marche" class="hover:text-forest transition-colors">Comment ça marche</a>
-        <a href="#espace-client" class="hover:text-forest transition-colors">Côté Élève</a>
-        <a href="#espace-studio" class="hover:text-forest transition-colors">Côté Studio</a>
+        <a href="#comment-ca-marche" data-ph-event="nav_link_clicked" data-ph-target="comment-ca-marche" class="hover:text-forest transition-colors">Comment ça marche</a>
+        <a href="#espace-client" data-ph-event="nav_link_clicked" data-ph-target="espace-client" class="hover:text-forest transition-colors">Côté Élève</a>
+        <a href="#espace-studio" data-ph-event="nav_link_clicked" data-ph-target="espace-studio" class="hover:text-forest transition-colors">Côté Studio</a>
       </div>
 
       <!-- Bouton Accès prioritaire + Menu Mobile -->
       <div class="flex items-center gap-3">
-        <a href="#espace-client" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-limecreno font-bold text-sm px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-[1.03] active:scale-95">
+        <a href="#espace-client" data-ph-event="cta_clicked" data-ph-label="acces_prioritaire" data-ph-location="header" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-limecreno font-bold text-sm px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-[1.03] active:scale-95">
           <span>Accès prioritaire</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </a>
@@ -105,12 +109,12 @@
         </p>
 
         <div class="relative z-10 flex flex-wrap items-center gap-4 pt-1">
-          <a href="#espace-client" class="group inline-flex items-center gap-3 bg-[#C8F928] hover:bg-[#B8E81D] text-[#0E1F12] font-bold text-sm sm:text-base px-7 py-4 rounded-full border-2 border-[#0E1F12]/10 shadow-lime-glow transition-all duration-300 hover:scale-[1.03] active:scale-95">
+          <a href="#espace-client" data-ph-event="cta_clicked" data-ph-label="explorer_creneaux" data-ph-location="hero" class="group inline-flex items-center gap-3 bg-[#C8F928] hover:bg-[#B8E81D] text-[#0E1F12] font-bold text-sm sm:text-base px-7 py-4 rounded-full border-2 border-[#0E1F12]/10 shadow-lime-glow transition-all duration-300 hover:scale-[1.03] active:scale-95">
             <span>Explorer les créneaux</span>
             <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
           </a>
 
-          <a href="#espace-studio" class="group inline-flex items-center gap-3 bg-[#0E1F12] hover:bg-[#162D1C] text-[#C8F928] font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.03] active:scale-95">
+          <a href="#espace-studio" data-ph-event="cta_clicked" data-ph-label="je_suis_un_studio" data-ph-location="hero" class="group inline-flex items-center gap-3 bg-[#0E1F12] hover:bg-[#162D1C] text-[#C8F928] font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.03] active:scale-95">
             <span>Je suis un studio</span>
             <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </a>
@@ -152,10 +156,10 @@
             <!-- Switch Vue Élève / Vue Studio -->
             <div class="px-4 pt-1 pb-2 z-20">
               <div class="grid grid-cols-2 p-1 rounded-full bg-forest/10 text-[11px] font-bold">
-                <button id="phoneTabEleve" onclick="switchPhoneScreen('home')" class="py-1.5 rounded-full bg-forest text-limecreno transition-all shadow-sm">
+                <button id="phoneTabEleve" onclick="switchPhoneScreen('home')" data-ph-event="demo_view_switched" data-ph-view="eleve" class="py-1.5 rounded-full bg-forest text-limecreno transition-all shadow-sm">
                   Vue Élève
                 </button>
-                <button id="phoneTabStudio" onclick="switchPhoneScreen('studio')" class="py-1.5 rounded-full text-forest/75 hover:text-forest transition-all">
+                <button id="phoneTabStudio" onclick="switchPhoneScreen('studio')" data-ph-event="demo_view_switched" data-ph-view="studio" class="py-1.5 rounded-full text-forest/75 hover:text-forest transition-all">
                   Vue Studio
                 </button>
               </div>
